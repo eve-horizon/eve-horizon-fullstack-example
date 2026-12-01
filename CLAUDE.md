@@ -12,7 +12,9 @@ This repo is the **canonical example** for Eve Horizon projects. `AGENTS.md` con
 
 ## Skills
 
-Skills are installed via `eve-skillpacks`. Key skills for this repo:
+Locally, skills are installed via `eve-skillpacks` (`eve skills install`); in an
+Eve job, Eve has already materialized the runtime skills (AgentPacks), so do not
+run it there. Key developer skills for this repo:
 - `eve-manifest-authoring` - Manifest editing
 - `eve-deploy-debugging` - Deploy and debug
 - `eve-repo-upkeep` - Keep aligned with platform conventions

@@ -10,12 +10,19 @@ For human documentation (setup, endpoints, directory structure), see [README.md]
 
 ## CRITICAL: Load Eve Docs + CLI First
 
-Before any work, load the Eve docs skill and review CLI guidance:
+Before any work in a local checkout, load the Eve docs skill and review CLI
+guidance:
 
 ```bash
 eve skills install
 cat .agents/skills/eve-read-eve-docs/references/cli.md
 ```
+
+In an Eve job (`EVE_JOB_ID` is set), skip both commands: Eve has already put
+this repo's runtime skills (its AgentPacks: `notes-api-reference` and the
+`factory-*` skills) in `.agents/skills/`. The developer skills from
+`skills.txt`, eve-read-eve-docs included, are for local work and are not in
+jobs.
 
 This ensures CLI commands, `--repo-dir`, and deploy flows are current.
 
@@ -497,7 +504,10 @@ await pool.query(`SET app.org_id = '${orgId}'`);
 
 ## Skills Available
 
-Skills are installed via `eve-skillpacks` (see `skills.txt`). Key skills:
+Locally, skills are installed via `eve-skillpacks` (see `skills.txt`) with
+`eve skills install`. Eve jobs get only the runtime skills from the AgentPacks
+in `.eve/manifest.yaml`, materialized before `.eve/hooks/on-clone.sh` runs.
+Key developer skills:
 
 | Skill | Description |
 |-------|-------------|
