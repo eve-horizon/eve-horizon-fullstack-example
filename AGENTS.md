@@ -18,9 +18,11 @@ eve skills install
 cat .agents/skills/eve-read-eve-docs/references/cli.md
 ```
 
-In an Eve job (`EVE_JOB_ID` is set), skip `eve skills install`: Eve has
-already put this repo's runtime skills (its AgentPacks) in `.agents/skills/`,
-and the developer skills from `skills.txt` are for local work.
+In an Eve job (`EVE_JOB_ID` is set), skip both commands: Eve has already put
+this repo's runtime skills (its AgentPacks: `notes-api-reference` and the
+`factory-*` skills) in `.agents/skills/`. The developer skills from
+`skills.txt`, eve-read-eve-docs included, are for local work and are not in
+jobs.
 
 This ensures CLI commands, `--repo-dir`, and deploy flows are current.
 
